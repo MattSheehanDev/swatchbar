@@ -1,4 +1,4 @@
-.PHONY: app run install test clean
+.PHONY: app run install test package clean
 
 # Command Line Tools builds lose the Swift Testing macro plugin on incremental rebuilds.
 CLT_DIR := /Library/Developer/CommandLineTools
@@ -18,6 +18,11 @@ install: app
 	rm -rf /Applications/Swatchbar.app
 	cp -R build/Swatchbar.app /Applications/
 	open /Applications/Swatchbar.app
+
+# make package VERSION=1.2.0
+package:
+	@test -n "$(VERSION)" || (echo "usage: make package VERSION=x.y.z" && exit 1)
+	./scripts/package.sh $(VERSION)
 
 clean:
 	rm -rf .build build
