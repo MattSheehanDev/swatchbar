@@ -3,7 +3,8 @@ name: Release
 # Every push to main runs the tests, then semantic-release reads the Conventional Commits
 # since the last v* tag. feat → minor, fix/perf → patch, feat!/BREAKING CHANGE → major;
 # other types (docs, chore, ci, ...) don't release.
-# macos-26 is required: Swatchbar links ScreenCaptureKit APIs that shipped in that SDK.
+# The macOS 26 SDK is required. The standard arm64 image is macos-26, but those
+# runners are capacity-constrained, so this job uses the Intel image instead.
 on:
   push:
     branches: [main]
@@ -19,7 +20,7 @@ concurrency:
 
 jobs:
   release:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v7
         with:
