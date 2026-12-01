@@ -2,6 +2,8 @@
 
 A menu bar color meter with the same sampling model as Digital Color Meter, plus a palette you can keep.
 
+**Website:** [mattsheehandev.github.io/swatchbar](https://mattsheehandev.github.io/swatchbar/), with a live meter you can try in the browser.
+
 The panel shows a magnified view of the pixels around the pointer. The aperture is the square in the middle; its pixels are averaged. Values can be native, native EDR, native EDR linear, sRGB, Display P3, Adobe RGB, BT.2020, or L\*a\*b\*, as decimal, hexadecimal, percentage, or float.
 
 - **Pick** (⌥⌘P) arms one click. A clear shield covers the screen, the pointer turns into a crosshair, and that click is saved without reaching the app underneath. Escape cancels.
@@ -60,4 +62,9 @@ Sources/SwatchbarCore/   sampling, color math, palette, swatch image
 Sources/Swatchbar/       menu bar UI, panel, pick shield, shortcuts
 Tests/SwatchbarCoreTests Swift Testing suite
 scripts/bundle.sh        Builds and packages Swatchbar.app
+docs/                    GitHub Pages site
 ```
+
+## Website
+
+Project page: https://mattsheehandev.github.io/swatchbar/ (served by GitHub Pages from `docs/`).
